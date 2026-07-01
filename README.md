@@ -5,7 +5,8 @@ A content-based movie recommendation engine built with Python and scikit-learn.
 ## How It Works
 - Analyzes movie genres using TF-IDF vectorization
 - Calculates similarity between movies using cosine similarity
-- Recommends movies similar to ones you like
+- **NEW**: Ranks recommendations by similarity × rating score
+- Recommends movies similar to ones you like AND highly-rated
 
 ## Files
 - `movie_recommender.py` - Main recommendation system (interactive)

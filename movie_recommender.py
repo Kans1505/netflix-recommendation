@@ -25,17 +25,20 @@ print("\nSimilarity Matrix (how similar movies are to each other):")
 print(similarity_matrix)
 # Function to recommend movies
 def recommend_movies(movie_title, num_recommendations=3):
-    # Find the index of the movie
     movie_index = df[df['title'] == movie_title].index[0]
-    
-    # Get similarity scores for that movie
     similarity_scores = similarity_matrix[movie_index]
     
-    # Sort and get top recommendations (excluding the movie itself)
-    top_indices = np.argsort(similarity_scores)[::-1][1:num_recommendations+1]
+    # Get similar movies (excluding the input movie)
+    similar_movies = []
+    for idx, score in enumerate(similarity_scores):
+        if idx != movie_index and score > 0:  # Only movies with some similarity
+            similar_movies.append((idx, score, df.iloc[idx]['rating']))
     
+    # Sort by similarity * rating (best of both worlds)
+    similar_movies.sort(key=lambda x: x[1] * (x[2] / 10), reverse=True)
+    
+    top_indices = [movie[0] for movie in similar_movies[:num_recommendations]]
     return df.iloc[top_indices][['title', 'genres', 'rating']]
-
 # Interactive recommendation system
 print("\n" + "="*50)
 print("🎬 NETFLIX-STYLE RECOMMENDATION SYSTEM")
